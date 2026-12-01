@@ -446,6 +446,17 @@
 
 <div class="grid" id="post-grid">
   <!-- SEO: statik kartlar sync_html.py ile uretilir; JS yuklendiginde yenilenir -->
+    <a href="/blog/ajans-ucreti-reklam-butcesi-ve-gizli-maliyetler.html" class="card" data-cat="Güven/FAQ">
+      <div class="card-img-placeholder" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-cat">Güven/FAQ</span>
+          <span class="card-date">1 Aralık 2026</span>
+        </div>
+        <h2>Ajans Ücreti, Reklam Bütçesi ve Gizli Maliyetler</h2>
+        <div class="card-kw">🔍 ajans ücreti reklam bütçesi</div>
+      </div>
+    </a>
     <a href="/blog/2027-icin-6-aylik-icerik-stratejisi-nasil-olusturulur.html" class="card" data-cat="Meta/Planlama">
       <div class="card-img-placeholder" aria-hidden="true"></div>
       <div class="card-body">
@@ -1601,6 +1612,15 @@ async function loadPosts() {
 
 // Fallback: JSON yokken kullanılır, publish.py her çalıştığında güncellenir
 const INLINE_POSTS = [
+  {
+    slug: "ajans-ucreti-reklam-butcesi-ve-gizli-maliyetler",
+    title: "Ajans Ücreti, Reklam Bütçesi ve Gizli Maliyetler",
+    category: "Güven/FAQ",
+    date: "2026-12-01",
+    keyword: "ajans ücreti reklam bütçesi",
+    image: "",
+    img_alt: ""
+  },
   {
     slug: "2027-icin-6-aylik-icerik-stratejisi-nasil-olusturulur",
     title: "2027 İçin 6 Aylık İçerik Stratejisi Nasıl Oluşturulur?",
