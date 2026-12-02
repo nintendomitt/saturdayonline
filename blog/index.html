@@ -446,6 +446,17 @@
 
 <div class="grid" id="post-grid">
   <!-- SEO: statik kartlar sync_html.py ile uretilir; JS yuklendiginde yenilenir -->
+    <a href="/blog/3-ay-taahhut-ve-sezonluk-isletmeler-otel-ve-kafe-rehberi.html" class="card" data-cat="Güven/FAQ">
+      <div class="card-img-placeholder" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-cat">Güven/FAQ</span>
+          <span class="card-date">2 Aralık 2026</span>
+        </div>
+        <h2>3 Ay Taahhüt ve Sezonluk İşletmeler: Otel ve Kafe Rehberi</h2>
+        <div class="card-kw">🔍 ajans taahhüt sezonluk işletme</div>
+      </div>
+    </a>
     <a href="/blog/ajans-ucreti-reklam-butcesi-ve-gizli-maliyetler.html" class="card" data-cat="Güven/FAQ">
       <div class="card-img-placeholder" aria-hidden="true"></div>
       <div class="card-body">
@@ -1612,6 +1623,15 @@ async function loadPosts() {
 
 // Fallback: JSON yokken kullanılır, publish.py her çalıştığında güncellenir
 const INLINE_POSTS = [
+  {
+    slug: "3-ay-taahhut-ve-sezonluk-isletmeler-otel-ve-kafe-rehberi",
+    title: "3 Ay Taahhüt ve Sezonluk İşletmeler: Otel ve Kafe Rehberi",
+    category: "Güven/FAQ",
+    date: "2026-12-02",
+    keyword: "ajans taahhüt sezonluk işletme",
+    image: "",
+    img_alt: ""
+  },
   {
     slug: "ajans-ucreti-reklam-butcesi-ve-gizli-maliyetler",
     title: "Ajans Ücreti, Reklam Bütçesi ve Gizli Maliyetler",
