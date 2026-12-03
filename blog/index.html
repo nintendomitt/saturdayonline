@@ -446,6 +446,17 @@
 
 <div class="grid" id="post-grid">
   <!-- SEO: statik kartlar sync_html.py ile uretilir; JS yuklendiginde yenilenir -->
+    <a href="/blog/cok-subeli-isletmelerde-sube-bazli-pazarlama-raporu.html" class="card" data-cat="Strateji">
+      <div class="card-img-placeholder" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-cat">Strateji</span>
+          <span class="card-date">3 Aralık 2026</span>
+        </div>
+        <h2>Çok Şubeli İşletmelerde Şube Bazlı Pazarlama Raporu</h2>
+        <div class="card-kw">🔍 şube bazlı pazarlama raporu</div>
+      </div>
+    </a>
     <a href="/blog/3-ay-taahhut-ve-sezonluk-isletmeler-otel-ve-kafe-rehberi.html" class="card" data-cat="Güven/FAQ">
       <div class="card-img-placeholder" aria-hidden="true"></div>
       <div class="card-body">
@@ -1623,6 +1634,15 @@ async function loadPosts() {
 
 // Fallback: JSON yokken kullanılır, publish.py her çalıştığında güncellenir
 const INLINE_POSTS = [
+  {
+    slug: "cok-subeli-isletmelerde-sube-bazli-pazarlama-raporu",
+    title: "Çok Şubeli İşletmelerde Şube Bazlı Pazarlama Raporu",
+    category: "Strateji",
+    date: "2026-12-03",
+    keyword: "şube bazlı pazarlama raporu",
+    image: "",
+    img_alt: ""
+  },
   {
     slug: "3-ay-taahhut-ve-sezonluk-isletmeler-otel-ve-kafe-rehberi",
     title: "3 Ay Taahhüt ve Sezonluk İşletmeler: Otel ve Kafe Rehberi",
