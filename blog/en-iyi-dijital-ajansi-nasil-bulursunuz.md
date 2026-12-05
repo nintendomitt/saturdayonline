@@ -1,10 +1,14 @@
-# En İyi Dijital Ajansı Nasıl Bulursunuz? | Saturday Online
+# En İyi Dijital Pazarlama Ajansı Nasıl Seçilir? 2026 Değerlendirme Rehberi
 
-> En iyi dijital ajanslar arasından markanıza en uygun olanı nasıl seçersiniz? Profesyonel değerlendirme kriterleri ve 2026 rehberi.
+Güncellendi: 5 Aralık 2026
+
+> En iyi dijital pazarlama ajansı herkes için aynı değil. Kısa liste, puan kartı, görüşmede sorulacak 8 soru, 5 kırmızı bayrak ve ajans dizinlerine nasıl bakılacağı.
 
 [← Blog'a Dön](/blog/)
 
 "En iyi dijital ajans" arayışı çoğu işletme için stresli bir süreç. Onlarca teklif, birbirine benzeyen vaat, karmaşık fiyatlandırma... Bu rehberde doğru ajansı adım adım nasıl bulacağınızı, nelere bakacağınızı ve hangi sinyallere dikkat etmeniz gerektiğini açıkladık.
+
+**Kısa cevap:** Herkes için tek bir "en iyi dijital pazarlama ajansı" yoktur. Sizin için en iyisi; sizin sektörünüzde benzer bütçeyle iş yapmış, reklam hesaplarını sizin adınıza açan, her ay yazılı rapor veren, ücretini (ajans ücreti / reklam bütçesi / içerik adedi) ayrı ayrı yazan ve 1 aylık pilotu kabul eden ajanstır. Seçimi şu sırayla yapın: 3–5 ajanslık kısa liste → portföy ve Google yorumları → 30 dakikalık keşif görüşmesi → aşağıdaki puan kartı → 1 aylık pilot.
 
 ## "En İyi" Görelidir — Sizin İçin En İyi Nedir?
 
@@ -72,6 +76,24 @@ Ajanslar farklı ücretlendirme modelleri kullanır; hangisinin size uygun oldu�
 
 Çoğu küçük ve orta ölçekli işletme için sabit aylık ücret modeli, bütçe öngörülebilirliği açısından en pratik seçenektir — ancak kapsamın (kaç içerik, kaç kampanya, hangi raporlama) sözleşmede net yazılı olması şartıyla.
 
+**Somut örnek (2026, KDV hariç):** Saturday Online'da sosyal medya yönetimi aylık 15.000 TL'den, Meta reklam yönetimi aylık 15.000 TL, ikisi birlikte aylık 25.000 TL'dir; reklam bütçesi bu ücretlere dahil değildir ve doğrudan Meta'ya ödenir. Tek şubeli yerel bir işletme için Meta reklam bütçesi genellikle aylık 5.000–10.000 TL'den başlar. Karşılaştırma yaparken diğer tekliflerin de bu üç kalemi (ajans ücreti, reklam bütçesi, içerik adedi) ayrı yazmasını isteyin. Ayrıntılı aralıklar: [Sosyal Medya Yönetimi Fiyatları 2026](/blog/sosyal-medya-yonetimi-fiyat.html).
+
+## Ajans Nerede Aranır? Dizinler, Listeler ve Yorumlar
+
+Kısa listeyi oluştururken her kaynağın neyi gösterip neyi göstermediğini bilmek gerekir:
+
+- **Google İşletme Profili (Haritalar) yorumları:** Ücretsizdir ve gerçek müşteri sesine en yakın kaynaktır. Son 12 ayın yorumlarına, olumsuz yorumlara ajansın nasıl yanıt verdiğine ve yorumların iletişim/raporlama hakkında ne dediğine bakın.
+
+- **Uluslararası ajans dizinleri (Clutch, Sortlist, DesignRush gibi):** Bazılarında doğrulanmış müşteri görüşmeleri bulunur. Türkiye'deki küçük ve orta ölçekli ajansların çoğu bu dizinlerde yer almadığı için listede olmamak tek başına olumsuz bir işaret değildir.
+
+- **Türkiye'deki ajans listeleme siteleri ve "en iyi ajanslar" yazıları:** Bir kısmı ücretli listeleme ya da öne çıkarma modeliyle çalışır. Sıralamada üstte olmak kaliteyi değil, çoğu zaman ödemeyi gösterir. Bu listeleri yalnızca isim toplamak için kullanın, kararı puan kartıyla verin.
+
+- **Platform partner listeleri:** Meta Business Partners, Google Partners ve e-ticaret altyapılarının (ikas, Shopify vb.) partner dizinleri, ajansın o platformda belirli bir deneyim eşiğini geçtiğini gösterir; sonuç garantisi değildir.
+
+- **LinkedIn ve çevre referansları:** Ajansın çalıştığı bir işletmeye doğrudan ulaşıp "raporlar düzenli geliyor mu, hesaplar kimin adına?" diye sormak, hiçbir dizinin veremediği bilgiyi verir.
+
+Yereldeyseniz şehir bazlı karşılaştırma için [İzmir'de reklam ajansı nasıl seçilir](/blog/izmirde-reklam-ajansi-nasil-secilir-2026-rehberi.html) rehberine bakabilirsiniz.
+
 ## Değerlendirme Puan Kartı
 
 Sektör deneyimi ve portföy kalitesi25%
@@ -127,9 +149,42 @@ Bu rehber sadece ilk kez ajans arayanlar için değil. Mevcut ajansınızdan mem
 
 ## Saturday Online Farkı
 
+Saturday Online, İzmir Seferihisar merkezli bir dijital pazarlama ajansıdır. Meta (Facebook/Instagram) ve Google reklam yönetimi, sosyal medya yönetimi ve pazarlama otomasyonu hizmeti verir; İzmir'de yüz yüze, Türkiye genelinde uzaktan çalışır. Resmi ikas partneridir ve fiyatlarını sitesinde açıkça yayınlar. Ağırlıklı olarak güzellik merkezi, restoran-kafe, giyim/e-ticaret ve yerel hizmet işletmeleriyle çalışır ([portföy](/portfolio/)).
+
+
 Saturday Online olarak her keşif görüşmesine hazır geliyoruz — sektörünüzü, rakiplerinizi ve sosyal medya durumunuzu önceden araştırıyoruz. Görüşme sonrası 48 saat içinde yazılı, kapsamlı bir strateji önerisi sunuyoruz.
 
 Tüm reklam ve sosyal medya hesapları müşterimize ait kalır. Aylık performans raporunuz her ay başında mail kutunuza geliyor. Ve evet — pilot ay seçeneğimiz var.
+
+## Sık Sorulan Sorular
+
+### Türkiye'de en iyi dijital pazarlama ajansı hangisi?
+
+Tek bir doğru cevap yoktur; en iyi ajans işletmenin sektörüne, hedefine ve bütçesine göre değişir. Doğru ajans; sizin sektörünüzde benzer bütçeyle sonuç almış, reklam hesaplarını sizin adınıza açan, aylık yazılı rapor veren, ücretini kalem kalem yazan ve kısa bir pilot dönemi kabul eden ajanstır. 3–5 ajansı aynı puan kartıyla karşılaştırmak en sağlıklı yöntemdir.
+
+### En iyi dijital pazarlama ajansını nasıl bulabilirim?
+
+Google İşletme Profili yorumları, çevre ve LinkedIn referansları, platform partner listeleri (Meta, Google, ikas) ve ajans dizinlerinden 3–5 ajanslık kısa liste çıkarın. Portföylerini inceleyin, her biriyle 30 dakikalık keşif görüşmesi yapın, aynı puan kartıyla puanlayın ve kararı 1 aylık pilotla doğrulayın.
+
+### Ajans listeleme sitelerindeki sıralamalara güvenilir mi?
+
+Kısmen. Bazı listeleme siteleri ücretli listeleme veya öne çıkarma modeliyle çalışır; üst sırada olmak kaliteyi değil ödemeyi gösterebilir. Bu listeleri isim toplamak için kullanın, kararı Google yorumları, referans görüşmesi ve yazılı teklif karşılaştırmasıyla verin.
+
+### Dijital ajans seçerken hangi soruları sormalıyım?
+
+Benzer sektörde çalıştınız mı? Başarıyı hangi metriklerle ölçüyorsunuz? Ekibimizle kim, ne sıklıkla iletişim kuracak? Reklam hesapları kime ait olacak? Raporlama sıklığı ve formatı nedir? Minimum sözleşme süresi ve erken çıkış koşulları nedir? İlk 90 günde ne bekleyebiliriz? Bizim tarafımızdan ne bekliyorsunuz?
+
+### Dijital pazarlama ajansı ücreti ne kadar? (2026)
+
+Ücret kapsam ve kanala göre değişir. Örnek olarak Saturday Online'da sosyal medya yönetimi aylık 15.000 TL'den, Meta reklam yönetimi aylık 15.000 TL, ikisi birlikte 25.000 TL'dir (KDV hariç, reklam bütçesi ayrı). Teklifleri karşılaştırırken ajans ücreti, reklam bütçesi ve içerik adedinin ayrı yazılmasını isteyin.
+
+### Dijital ajans sözleşmesinde nelere dikkat etmeliyim?
+
+Minimum taahhüt süresi, erken fesih koşulları, reklam hesabı sahipliği (hesap sizin adınıza olmalı), aylık raporun içeriği, revizyon hakları ve ücretin hangi kalemlerden oluştuğu yazılı olmalıdır.
+
+### Küçük işletmeler için dijital ajans mantıklı mıdır?
+
+Çoğu zaman evet. Tam zamanlı bir uzman istihdam etmek yerine ajansla çalışmak; tasarım, reklam ve raporlama uzmanlığına tek ücretle erişim sağlar. Ancak reklam bütçesi çok düşükse (Meta için aylık 3.000 TL altı) önce bütçeyi netleştirmek daha doğrudur.
 
 ### Ücretsiz Keşif Görüşmesi Rezervasyonu
 
