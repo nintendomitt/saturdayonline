@@ -928,6 +928,21 @@
     .section-label { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: .6rem; }
     .section-title { font-family: 'Poppins', sans-serif; font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; }
 
+    /* ─── HERO 3D HALKA (yalnızca masaüstü) ─── */
+    .hero-title-wrap { position: relative; }
+    .hero-title-wrap h1.hero-title { position: relative; z-index: 1; }
+    .hero-title-wrap .hero-ring { display: none; }
+    @media (min-width: 1024px) {
+      .hero-title-wrap .hero-ring {
+        display: block; position: absolute; left: 50%; top: calc(50% - 28px);
+        width: 100vw; height: auto; transform: translate(-50%, -50%);
+        --cw: 190px; --ch: 238px; perspective: 1500px; perspective-origin: 50% 40%;
+        pointer-events: none; cursor: default; z-index: 0; opacity: .45;
+      }
+      .hero-title-wrap .hero-ring .ring { position: relative; left: auto; top: auto; margin: 0 auto; }
+      .hero-ring .ring-card { box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+      .hero-title-wrap h1.hero-title { text-shadow: 0 0 28px #fff, 0 0 12px #fff, 0 0 4px #fff; }
+    }
     /* ─── GALLERY (3D HALKA) ─── */
     #galeri { background: var(--light); padding: 5rem 0 4rem; overflow: hidden; }
     .gallery-header { text-align: center; padding: 0 5%; margin-bottom: .5rem; }
@@ -1166,11 +1181,31 @@
     </div>
     <span class="hero-urgency-text">⚡ Bu ay yalnızca <strong>4 boş slot</strong> kaldı</span>
   </div>
+  <div class="hero-title-wrap">
+    <div class="ring-stage hero-ring" aria-hidden="true" data-passive="1">
+      <div class="ring">
+        <figure class="ring-card"><img src="portfolio/dunno_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/guff_3.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/atakent_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/zenith_3.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/apost_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/kosk_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/gran_2.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/egedebi_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/siemens_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/creat_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/tepsini_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/maral_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/dapa_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+        <figure class="ring-card"><img src="portfolio/kavurucu_1.webp" alt="" loading="lazy" decoding="async" width="420" height="525" /></figure>
+      </div>
+    </div>
   <h1 class="hero-title">
     Markanızı<br />
     Beraber<br />
     <span class="accent">Ölçekleyelim.</span>
   </h1>
+  </div>
   <p class="hero-sub">Meta ve Google reklamlarıyla doğru kişiye, doğru anda ulaşıyoruz. Reklam bütçeniz boşa gitmesin — ölçülen sonuçlar, büyüyen marka.</p>
   <div class="hero-actions">
     <a href="tel:+905548847178" class="btn-cta-lg" onclick="if(typeof gtag!=='undefined'){gtag('event','phone_call',{event_category:'conversion',event_label:'hero_tel'})}">
@@ -1795,19 +1830,20 @@ function submitMSF(e) {
   });
 })();
 
-/* ═══ 3D HALKA GALERİ ═══ */
-(function(){
-  const stage = document.getElementById('ringStage');
-  const ring  = document.getElementById('ring');
-  if(!stage || !ring) return;
+/* ═══ 3D HALKA GALERİ (galeri + hero) ═══ */
+document.querySelectorAll('.ring-stage').forEach(function(stage){
+  const ring = stage.querySelector('.ring');
+  if(!ring) return;
+  const passive = stage.dataset.passive === '1';
   const all = Array.from(ring.children);
   let cards = all, n = all.length, step = 360 / n;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let radius = 0, angle = 0, vel = 0, dragging = false, hover = false, lastX = 0, lastT = 0, visible = true;
-  const AUTO = reduce ? 0 : 0.06; // derece / kare
+  const AUTO = reduce ? 0 : (passive ? 0.08 : 0.06);
 
   function layout(){
-    const small = window.innerWidth < 700;
+    if(!stage.offsetParent) return; // gizliyse (mobil hero) hesaplama
+    const small = !passive && window.innerWidth < 700;
     all.forEach((c, i) => c.classList.toggle('off', small && i >= 12));
     cards = small ? all.slice(0, 12) : all; n = cards.length; step = 360 / n;
     const w = cards[0].offsetWidth;
@@ -1817,43 +1853,43 @@ function submitMSF(e) {
   function render(){
     ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateX(-6deg) rotateY(' + angle + 'deg)';
     cards.forEach((c, i) => {
-      let a = ((i * step + angle) % 360 + 540) % 360 - 180; // -180..180, 0 = ön
-      const k = Math.cos(a * Math.PI / 180);               // 1 önde, -1 arkada
+      let a = ((i * step + angle) % 360 + 540) % 360 - 180;
+      const k = Math.cos(a * Math.PI / 180);
       c.style.filter = 'brightness(' + (0.55 + 0.45 * Math.max(k, 0)).toFixed(2) + ')';
     });
   }
   function tick(){
-    if(visible){
+    if(visible && stage.offsetParent){
       if(!dragging){
         vel *= 0.94;
         if(Math.abs(vel) < 0.02) vel = 0;
-        angle += vel + (hover || vel ? 0 : AUTO * -1);
+        angle += vel + (hover || vel ? 0 : -AUTO);
       }
       render();
     }
     requestAnimationFrame(tick);
   }
-  function down(x){ dragging = true; stage.classList.add('dragging'); lastX = x; lastT = performance.now(); vel = 0; }
-  function move(x){
-    if(!dragging) return;
-    const dx = x - lastX, now = performance.now();
-    const d = dx * 0.25; angle += d;
-    vel = d / Math.max(1, now - lastT) * 16; lastX = x; lastT = now;
+  if(!passive){
+    const down = x => { dragging = true; stage.classList.add('dragging'); lastX = x; lastT = performance.now(); vel = 0; };
+    const move = x => {
+      if(!dragging) return;
+      const dx = x - lastX, now = performance.now(), d = dx * 0.25; angle += d;
+      vel = d / Math.max(1, now - lastT) * 16; lastX = x; lastT = now;
+    };
+    const up = () => { if(!dragging) return; dragging = false; stage.classList.remove('dragging'); };
+    stage.addEventListener('pointerdown', e => { down(e.clientX); stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', e => move(e.clientX));
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('mouseenter', () => hover = true);
+    stage.addEventListener('mouseleave', () => hover = false);
   }
-  function up(){ if(!dragging) return; dragging = false; stage.classList.remove('dragging'); }
-
-  stage.addEventListener('pointerdown', e => { down(e.clientX); stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', e => move(e.clientX));
-  stage.addEventListener('pointerup', up);
-  stage.addEventListener('pointercancel', up);
-  stage.addEventListener('mouseenter', () => hover = true);
-  stage.addEventListener('mouseleave', () => hover = false);
   if('IntersectionObserver' in window){
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   }
   window.addEventListener('resize', () => { layout(); render(); });
   layout(); render(); requestAnimationFrame(tick);
-})();
+});
 
 /* ─── FORMSPREE AJAX ─── */
 (function(){
