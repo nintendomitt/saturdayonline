@@ -818,13 +818,19 @@
       font-weight: 900; letter-spacing: -2px; line-height: 1;
       color: var(--black);
       position: relative; cursor: default;
-      background: radial-gradient(circle 160px at 50% 50%, var(--orange) 0%, transparent 70%);
+      --mx: 50%; --my: 50%; --spot: 0px;
+      /* üst katman: imleci izleyen turuncu ışık, alt katman: düz siyah metin */
+      background-image:
+        radial-gradient(circle var(--spot) at var(--mx) var(--my), #F7A800 0%, #FFC21A 45%, rgba(17,17,17,0) 100%),
+        linear-gradient(var(--black), var(--black));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-size: 0% 0%;
-      transition: background-size 0s;
+      transition: --spot .35s ease;
     }
+    @property --spot { syntax: '<length>'; inherits: false; initial-value: 0px; }
+    .hero-adspend:hover { --spot: 190px; }
+    @supports not (background-clip: text) { .hero-adspend { -webkit-text-fill-color: var(--black); } }
     .hero-adspend-label { font-size: .72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--lgray); margin-top: .5rem; }
 
     /* Stats strip — Ramp style */
@@ -922,37 +928,41 @@
     .section-label { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: .6rem; }
     .section-title { font-family: 'Poppins', sans-serif; font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; }
 
-    /* ─── GALLERY (PHYSICS CAROUSEL) ─── */
-    #galeri { background: var(--light); padding: 5rem 0; overflow: hidden; }
-    .gallery-header { text-align: center; padding: 0 5%; margin-bottom: 3rem; }
-    .gallery-track-wrap {
-      width: 100%; overflow: hidden; cursor: grab; user-select: none;
-      padding: 1rem 0;
+    /* ─── GALLERY (3D HALKA) ─── */
+    #galeri { background: var(--light); padding: 5rem 0 4rem; overflow: hidden; }
+    .gallery-header { text-align: center; padding: 0 5%; margin-bottom: .5rem; }
+    .ring-stage {
+      --cw: 220px; --ch: 275px;
+      position: relative; height: calc(var(--ch) + 120px);
+      perspective: 1700px; perspective-origin: 50% 30%;
+      cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y;
     }
-    .gallery-track-wrap.dragging { cursor: grabbing; }
-    .gallery-track {
-      display: flex; gap: 16px;
-      width: max-content; padding: 0 5%;
-      will-change: transform;
+    .ring-stage.dragging { cursor: grabbing; }
+    .ring {
+      position: absolute; left: 50%; top: 30px;
+      width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2);
+      transform-style: preserve-3d; will-change: transform;
     }
-    .gallery-card {
-      flex-shrink: 0; width: 240px;
-      aspect-ratio: 4/5;
-      border-radius: 20px; overflow: hidden;
-      position: relative;
-      transition: box-shadow .3s;
-      transform-origin: center center;
+    .ring-card {
+      position: absolute; inset: 0; margin: 0;
+      border-radius: 18px; overflow: hidden; background: #ddd;
+      box-shadow: 0 18px 40px rgba(0,0,0,.16);
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
-    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-    .gallery-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
+    .ring-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .ring-card .gallery-card-tag { opacity: 1; }
     .gallery-card-tag {
       position: absolute; bottom: 12px; left: 12px;
-      background: var(--orange); color: #fff;
+      background: var(--black); color: #fff;
       font-size: .65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-      padding: .28rem .8rem; border-radius: 50px;
-      opacity: 0; transition: opacity .25s;
+      padding: .3rem .8rem; border-radius: 50px;
     }
-    .gallery-card:hover .gallery-card-tag { opacity: 1; }
+    .ring-hint { text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--lgray); margin-top: 1.2rem; }
+    @media (max-width: 700px) {
+      .ring-stage { --cw: 150px; --ch: 188px; perspective: 800px; height: calc(var(--ch) + 80px); }
+      .ring { top: 24px; }
+      .ring-card.off { display: none; }
+    }
 
     /* ─── SERVICES ─── */
     #hizmetler { background: var(--white); padding: 7rem 5%; }
@@ -982,6 +992,8 @@
     .svc-item:hover .svc-name,
     .svc-item:hover .svc-body,
     .svc-item:hover .svc-arr { color: #fff !important; }
+    .svc-content > a { display: inline-block; margin: 0 1.2rem .5rem 0; transition: color .25s; }
+    .svc-item:hover .svc-content > a { color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px; }
     .svc-item:hover .svc-chip { background: rgba(255,255,255,0.2); color: #fff; }
 
     .svc-num { font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 700; color: var(--lgray); padding-top: .3rem; transition: color .25s; }
@@ -1117,6 +1129,7 @@
   <ul class="nav-links">
     <li><a href="#galeri">Çalışmalar</a></li>
     <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="/fiyatlar/">Fiyatlar</a></li>
     <li><a href="#hakkimizda">Hakkımızda</a></li>
     <li><a href="/ikas-partner/" class="nav-ikas">ikas Partner</a></li>
     <li><a href="/blog/">Blog</a></li>
@@ -1323,46 +1336,31 @@
     <span class="section-label">Projeler</span>
     <h2 class="section-title">Ürettiklerimizden Bir Kesit</h2>
   </div>
-  <div class="gallery-track-wrap" id="trackWrap">
-    <div class="gallery-track" id="galleryTrack">
-      <div class="gallery-card"><img src="portfolio/dunno_1.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dunno Coffee</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_1.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/atakent_1.webp" alt="Atakent için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Atakent</span></div>
-      <div class="gallery-card"><img src="portfolio/zenith_3.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Zénith Studio</span></div>
-      <div class="gallery-card"><img src="portfolio/apost_1.webp" alt="Apostrophe için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Apostrophe</span></div>
-      <div class="gallery-card"><img src="portfolio/kosk_1.webp" alt="Köşk Alsancak için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Köşk Alsancak</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_3.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/gran_1.webp" alt="Gran Atelier için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Gran Atelier</span></div>
-      <div class="gallery-card"><img src="portfolio/egedebi_1.webp" alt="Egedebi için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Egedebi</span></div>
-      <div class="gallery-card"><img src="portfolio/dunno_2.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dunno Coffee</span></div>
-      <div class="gallery-card"><img src="portfolio/siemens_1.webp" alt="Siemens için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Siemens</span></div>
-      <div class="gallery-card"><img src="portfolio/creat_1.webp" alt="Createlio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Createlio</span></div>
-      <div class="gallery-card"><img src="portfolio/tepsini_1.webp" alt="Tepsini için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Tepsini</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_5.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/maral_1.webp" alt="Maral Baydoğan için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Maral Baydoğan</span></div>
-      <div class="gallery-card"><img src="portfolio/apost_2.webp" alt="Apostrophe için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Apostrophe</span></div>
-      <div class="gallery-card"><img src="portfolio/zenith_4.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Zénith Studio</span></div>
-      <div class="gallery-card"><img src="portfolio/dapa_1.webp" alt="Dapa Dağıtım için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dapa Dağıtım</span></div>
-      <div class="gallery-card"><img src="portfolio/dunno_3.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dunno Coffee</span></div>
-      <div class="gallery-card"><img src="portfolio/kavurucu_1.webp" alt="Kavurucu için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Kavurucu</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_6.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/gran_2.webp" alt="Gran Atelier için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Gran Atelier</span></div>
-      <div class="gallery-card"><img src="portfolio/kosk_2.webp" alt="Köşk Alsancak için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Köşk Alsancak</span></div>
-      <div class="gallery-card"><img src="portfolio/egedebi_2.webp" alt="Egedebi için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Egedebi</span></div>
-      <div class="gallery-card"><img src="portfolio/creat_2.webp" alt="Createlio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Createlio</span></div>
-      <div class="gallery-card"><img src="portfolio/insta_1.webp" alt="InstaAssist için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">InstaAssist</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_2.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/dilek_1.webp" alt="Dilek Beyaz Eşya için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dilek Beyaz Eşya</span></div>
-      <div class="gallery-card"><img src="portfolio/dunno_4.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Dunno Coffee</span></div>
-      <div class="gallery-card"><img src="portfolio/ovun_1.webp" alt="Övün Sigorta için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Övün Sigorta</span></div>
-      <div class="gallery-card"><img src="portfolio/zenith_5.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Zénith Studio</span></div>
-      <div class="gallery-card"><img src="portfolio/apost_3.webp" alt="Apostrophe için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Apostrophe</span></div>
-      <div class="gallery-card"><img src="portfolio/siemens_2.webp" alt="Siemens için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Siemens</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_7.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
-      <div class="gallery-card"><img src="portfolio/zenith_1.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Zénith Studio</span></div>
-      <div class="gallery-card"><img src="portfolio/guff_4.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" /><span class="gallery-card-tag">Guff Cocktails</span></div>
+  <div class="ring-stage" id="ringStage" aria-label="Çalışmalarımız: sürükleyerek döndürebilirsiniz">
+    <div class="ring" id="ring">
+      <figure class="ring-card"><img src="portfolio/dunno_1.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Dunno Coffee</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/guff_3.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Guff Cocktails</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/atakent_1.webp" alt="Atakent için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Atakent</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/zenith_3.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Zénith Studio</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/apost_1.webp" alt="Apostrophe için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Apostrophe</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/kosk_1.webp" alt="Köşk Alsancak için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Köşk Alsancak</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/gran_2.webp" alt="Gran Atelier için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Gran Atelier</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/egedebi_1.webp" alt="Egedebi için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Egedebi</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/siemens_1.webp" alt="Siemens için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Siemens</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/creat_1.webp" alt="Createlio için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Createlio</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/tepsini_1.webp" alt="Tepsini için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Tepsini</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/maral_1.webp" alt="Maral Baydoğan için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Maral Baydoğan</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/dunno_3.webp" alt="Dunno Coffee için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Dunno Coffee</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/dapa_1.webp" alt="Dapa Dağıtım için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Dapa Dağıtım</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/kavurucu_1.webp" alt="Kavurucu için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Kavurucu</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/guff_1.webp" alt="Guff Cocktails için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Guff Cocktails</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/kosk_2.webp" alt="Köşk Alsancak için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Köşk Alsancak</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/insta_1.webp" alt="InstaAssist için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">InstaAssist</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/zenith_4.webp" alt="Zénith Studio için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Zénith Studio</figcaption></figure>
+      <figure class="ring-card"><img src="portfolio/dilek_1.webp" alt="Dilek Beyaz Eşya için Saturday Online sosyal medya çalışması" loading="lazy" decoding="async" width="420" height="525" draggable="false" /><figcaption class="gallery-card-tag">Dilek Beyaz Eşya</figcaption></figure>
     </div>
   </div>
+  <p class="ring-hint">Sürükleyerek çevirin</p>
 </section>
 
 <!-- HİZMETLER -->
@@ -1769,6 +1767,7 @@ function submitMSF(e) {
   <div class="footer-links">
     <a href="#galeri">Projeler</a>
     <a href="#hizmetler">Hizmetler</a>
+    <a href="/fiyatlar/">Fiyatlar</a>
     <a href="#referanslar">Referanslar</a>
     <a href="/ikas-partner/">ikas Partner</a>
     <a href="/blog/">Blog</a>
@@ -1791,149 +1790,69 @@ function submitMSF(e) {
 
   el.addEventListener('mousemove', function(e){
     const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
-    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
-    el.style.backgroundImage = `radial-gradient(circle 200px at ${x}% ${y}%, #F7A800 0%, #FFD000 20%, transparent 65%)`;
-    el.style.backgroundSize = '100% 100%';
-    el.style.webkitTextFillColor = 'transparent';
-  });
-
-  el.addEventListener('mouseleave', function(){
-    el.style.backgroundImage = 'none';
-    el.style.webkitTextFillColor = 'var(--black)';
+    el.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+    el.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
   });
 })();
 
-/* ═══ PHYSICS CAROUSEL ═══ */
+/* ═══ 3D HALKA GALERİ ═══ */
 (function(){
-  const wrap  = document.getElementById('trackWrap');
-  const track = document.getElementById('galleryTrack');
-  if(!wrap || !track) return;
+  const stage = document.getElementById('ringStage');
+  const ring  = document.getElementById('ring');
+  if(!stage || !ring) return;
+  const all = Array.from(ring.children);
+  let cards = all, n = all.length, step = 360 / n;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let radius = 0, angle = 0, vel = 0, dragging = false, hover = false, lastX = 0, lastT = 0, visible = true;
+  const AUTO = reduce ? 0 : 0.06; // derece / kare
 
-  let startX = 0, scrollLeft = 0, isDragging = false;
-  let velX = 0, lastX = 0, lastT = 0, rafId = null;
-  let currentX = 0;  // current translate offset
-
-  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
-
-  function getMaxScroll(){
-    return track.scrollWidth - wrap.clientWidth;
+  function layout(){
+    const small = window.innerWidth < 700;
+    all.forEach((c, i) => c.classList.toggle('off', small && i >= 12));
+    cards = small ? all.slice(0, 12) : all; n = cards.length; step = 360 / n;
+    const w = cards[0].offsetWidth;
+    radius = Math.round((w + 22) / (2 * Math.tan(Math.PI / n)));
+    cards.forEach((c, i) => { c.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px)'; });
   }
-
-  function applyTransform(x, vel){
-    const skew = clamp(vel * -0.06, -18, 18);
-    const cards = track.querySelectorAll('.gallery-card');
-    cards.forEach(c => {
-      c.style.transform = `skewX(${skew}deg)`;
+  function render(){
+    ring.style.transform = 'translateZ(' + (-radius) + 'px) rotateX(-6deg) rotateY(' + angle + 'deg)';
+    cards.forEach((c, i) => {
+      let a = ((i * step + angle) % 360 + 540) % 360 - 180; // -180..180, 0 = ön
+      const k = Math.cos(a * Math.PI / 180);               // 1 önde, -1 arkada
+      c.style.filter = 'brightness(' + (0.55 + 0.45 * Math.max(k, 0)).toFixed(2) + ')';
     });
-    track.style.transform = `translateX(${-x}px)`;
   }
-
-  function momentum(){
-    velX *= 0.92;
-    currentX += velX;
-    const max = getMaxScroll();
-    if(currentX < 0){ currentX *= 0.7; velX *= 0.5; }
-    if(currentX > max){ currentX = max + (currentX - max) * 0.7; velX *= 0.5; }
-    applyTransform(currentX, velX);
-    if(Math.abs(velX) > 0.3){
-      rafId = requestAnimationFrame(momentum);
-    } else {
-      velX = 0;
-      // spring back if out of bounds
-      springBack();
-    }
-  }
-
-  function springBack(){
-    const max = getMaxScroll();
-    if(currentX < 0 || currentX > max){
-      const target = currentX < 0 ? 0 : max;
-      function spring(){
-        currentX += (target - currentX) * 0.15;
-        applyTransform(currentX, 0);
-        if(Math.abs(currentX - target) > 0.5) requestAnimationFrame(spring);
-        else { currentX = target; applyTransform(currentX, 0); }
+  function tick(){
+    if(visible){
+      if(!dragging){
+        vel *= 0.94;
+        if(Math.abs(vel) < 0.02) vel = 0;
+        angle += vel + (hover || vel ? 0 : AUTO * -1);
       }
-      spring();
-    } else {
-      // reset skew
-      const cards = track.querySelectorAll('.gallery-card');
-      cards.forEach(c => { c.style.transform = ''; });
+      render();
     }
+    requestAnimationFrame(tick);
   }
-
-  wrap.addEventListener('mousedown', e => {
-    isDragging = true;
-    wrap.classList.add('dragging');
-    startX = e.pageX;
-    scrollLeft = currentX;
-    lastX = e.pageX;
-    lastT = performance.now();
-    velX = 0;
-    cancelAnimationFrame(rafId);
-    e.preventDefault();
-  });
-
-  window.addEventListener('mousemove', e => {
-    if(!isDragging) return;
-    const now = performance.now();
-    const dx = e.pageX - startX;
-    currentX = scrollLeft - dx;
-    const dt = now - lastT || 1;
-    velX = (lastX - e.pageX) / dt * 16;
-    lastX = e.pageX; lastT = now;
-    applyTransform(currentX, velX);
-  });
-
-  window.addEventListener('mouseup', () => {
-    if(!isDragging) return;
-    isDragging = false;
-    wrap.classList.remove('dragging');
-    rafId = requestAnimationFrame(momentum);
-  });
-
-  // Touch support
-  wrap.addEventListener('touchstart', e => {
-    isDragging = true;
-    startX = e.touches[0].pageX;
-    scrollLeft = currentX;
-    lastX = e.touches[0].pageX;
-    lastT = performance.now();
-    velX = 0;
-    cancelAnimationFrame(rafId);
-  }, {passive:true});
-
-  window.addEventListener('touchmove', e => {
-    if(!isDragging) return;
-    const now = performance.now();
-    const dx = e.touches[0].pageX - startX;
-    currentX = scrollLeft - dx;
-    const dt = now - lastT || 1;
-    velX = (lastX - e.touches[0].pageX) / dt * 16;
-    lastX = e.touches[0].pageX; lastT = now;
-    applyTransform(currentX, velX);
-  }, {passive:true});
-
-  window.addEventListener('touchend', () => {
-    if(!isDragging) return;
-    isDragging = false;
-    rafId = requestAnimationFrame(momentum);
-  });
-
-  // Idle auto-drift
-  let idleDrift = 0.5;
-  function idleScroll(){
-    if(!isDragging && Math.abs(velX) < 0.3){
-      currentX += idleDrift;
-      const max = getMaxScroll();
-      if(currentX >= max){ currentX = 0; }
-      applyTransform(currentX, idleDrift);
-    }
-    requestAnimationFrame(idleScroll);
+  function down(x){ dragging = true; stage.classList.add('dragging'); lastX = x; lastT = performance.now(); vel = 0; }
+  function move(x){
+    if(!dragging) return;
+    const dx = x - lastX, now = performance.now();
+    const d = dx * 0.25; angle += d;
+    vel = d / Math.max(1, now - lastT) * 16; lastX = x; lastT = now;
   }
-  idleScroll();
+  function up(){ if(!dragging) return; dragging = false; stage.classList.remove('dragging'); }
 
+  stage.addEventListener('pointerdown', e => { down(e.clientX); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => move(e.clientX));
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('mouseenter', () => hover = true);
+  stage.addEventListener('mouseleave', () => hover = false);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  }
+  window.addEventListener('resize', () => { layout(); render(); });
+  layout(); render(); requestAnimationFrame(tick);
 })();
 
 /* ─── FORMSPREE AJAX ─── */

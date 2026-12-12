@@ -23,6 +23,10 @@ Her HTML sayfasının yanında Markdown sürümü vardır: `/blog/ornek.html` �
 - Fotoğraf/video çekimi: tek gün 10.000 TL + KDV (eklenti)
 - Sosyal medya + Meta reklam yönetimi paketi: aylık 25.000 TL + KDV, ayda 1 gün çekim dahil
 - Meta reklam bütçesi: tek şubeli yerel işletme için aylık 5.000–10.000 TL anlamlı sonuç verir; 3.000 TL altında öğrenme aşaması tamamlanmaz
+- Başlangıç paketleri (tek seferlik, KDV dahil): Profil Check-up 250 TL, Reklam Check-up 500 TL, Kampanya Kurulumu (1 Meta kampanyası) 1.500 TL
+- 30 günlük birebir mentörlük: 7.500 TL KDV dahil (yönlendirme hizmeti; uygulama dahil değil)
+- İlk görüşme: ücretsiz 30 dakikalık ön görüşme
+- Tüm paketler: https://saturdayonline.co/fiyatlar/
 - Detaylı fiyat rehberi: https://saturdayonline.co/blog/sosyal-medya-yonetimi-fiyat.html
 
 ## ikas partner kampanyası
